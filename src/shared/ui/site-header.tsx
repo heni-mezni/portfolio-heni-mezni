@@ -13,10 +13,9 @@ import { withBasePath } from "@/shared/lib/site-paths";
 const navItems = [
   ["about", "about"],
   ["projects", "projects"],
-  ["experience", "experience"],
+  ["community", "community"],
   ["expertise", "expertise"],
   ["education", "education"],
-  ["recognition", "recognition"],
   ["contact", "contact"],
 ] as const;
 
@@ -38,7 +37,7 @@ export function SiteHeader({ locale, onLocaleChange, switchPath }: SiteHeaderPro
       <div className="header-inner">
         <a className="brand" href={isHomePage ? "#top" : `${home}#top`} aria-label={locale === "fr" ? "Heni Mezni — retour en haut de l’accueil" : "Heni Mezni — back to the top of the home page"}>
           <Image className="brand-avatar" src={withBasePath(profile.photo)} alt="" width={44} height={44} unoptimized />
-          <span className="brand-name">HENI <strong>MEZNI</strong><i>.</i></span>
+          <span className="brand-name">HENI <strong>MEZNI</strong></span>
         </a>
         <nav className="desktop-nav" aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"}>
           {navItems.filter(([key]) => key !== "contact").map(([key, id]) => <SectionLink key={id} href={sectionHref(id)} samePage={isHomePage}>{copy.nav[key]}</SectionLink>)}

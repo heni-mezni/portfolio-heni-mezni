@@ -12,8 +12,7 @@ export function SystemSection({ locale }: { locale: Locale }) {
       <div className="section-wrap system-inner">
         <p className="eyebrow">{copy.system.eyebrow}</p>
         <h2>{copy.system.title}</h2>
-        <ol className="system-flow">{copy.system.items.map((item, index) => <li key={item}><div className="system-node-head"><SystemStageIcon stage={stages[index]} /><span>0{index + 1}</span></div><div className="system-node-copy"><strong>{item}</strong><p>{copy.system.details[index]}</p></div>{index < copy.system.items.length - 1 ? <i aria-hidden="true">→</i> : null}</li>)}</ol>
-        <p className="system-caption">{copy.system.caption}</p>
+        <ol className="system-flow">{copy.system.items.map((item, index) => <li key={item}><div className="system-node-head"><SystemStageIcon stage={stages[index]} /></div><div className="system-node-copy"><strong>{item}</strong></div></li>)}</ol>
       </div>
     </section>
   );

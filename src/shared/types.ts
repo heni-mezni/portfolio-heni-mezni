@@ -6,7 +6,7 @@ export type Project = {
   slug: string;
   title: LocalizedText;
   category: LocalizedText;
-  organization?: string;
+  organization?: LocalizedText;
   period?: LocalizedText;
   image: string;
   imageAlt: LocalizedText;
@@ -18,15 +18,10 @@ export type Project = {
   featured: boolean;
 };
 
-export type Experience = {
-  role: LocalizedText;
-  organization: string;
-  location: LocalizedText;
-  period: LocalizedText;
-  description: LocalizedText;
-  contributions: LocalizedText[];
-  technologies: string[];
-  kind: LocalizedText;
+export type CommunityEvent = {
+  slug: string;
+  title: LocalizedText;
+  photos: { src: string; alt: LocalizedText }[];
 };
 
 export type SkillGroup = {

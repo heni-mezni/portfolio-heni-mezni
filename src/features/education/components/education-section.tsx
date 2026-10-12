@@ -10,10 +10,9 @@ export function EducationSection({ locale }: { locale: Locale }) {
     <section className="content-section section-wrap education-section" id="education">
       <SectionHeading eyebrow={copy.education.eyebrow} title={copy.education.title} />
       <ol className="education-list">
-        {education.map((item, index) => <li className="education-item" key={item.institution}>
+        {education.map((item) => <li className="education-item" key={item.institution.en}>
           <span className="education-period">{item.period}</span>
-          <div><p className="education-institution">{item.institution}<span> · {item.location[locale]}</span></p><h3>{item.degree[locale]}</h3><p className="education-detail">{item.detail[locale]}</p></div>
-          <span className="education-number" aria-hidden="true">0{index + 1}</span>
+          <div><p className="education-institution">{item.institution[locale]}<span> · {item.location[locale]}</span></p><h3>{item.degree[locale]}</h3><p className="education-detail">{item.detail[locale]}</p></div>
         </li>)}
       </ol>
     </section>

@@ -1,0 +1,33 @@
+import Image from "next/image";
+import type { Locale } from "@/shared/types";
+import { communityEvents } from "@/content/portfolio";
+import { getMessages } from "@/shared/i18n/messages";
+import { SectionHeading } from "@/shared/ui/section-heading";
+
+export function CommunitySection({ locale }: { locale: Locale }) {
+  const copy = getMessages(locale);
+
+  return (
+    <section className="content-section community-section" id="community">
+      <div className="section-wrap">
+        <SectionHeading eyebrow={copy.community.eyebrow} title={copy.community.title} intro={copy.community.intro} />
+        <div className="community-grid">
+          {communityEvents.map((event) => (
+            <article className="community-card" key={event.slug}>
+              <div className="community-gallery">
+                {event.photos.map((photo) => (
+                  <div className="community-photo" key={photo.src}>
+                    <Image src={photo.src} alt={photo.alt[locale]} fill sizes="(max-width: 680px) 48vw, (max-width: 1100px) 30vw, 20vw" />
+                  </div>
+                ))}
+              </div>
+              <div className="community-card-content">
+                <h3>{event.title[locale]}</h3>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

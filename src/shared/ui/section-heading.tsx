@@ -4,7 +4,7 @@ export function SectionHeading({ eyebrow, title, intro, aside }: { eyebrow: stri
   return (
     <div className="section-heading">
       <div>
-        <p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" />{eyebrow}</p>
+        <p className="eyebrow">{eyebrow}</p>
         <h2>{title}</h2>
         {intro ? <p className="section-intro">{intro}</p> : null}
       </div>

@@ -10,7 +10,7 @@ export function ProjectsSection({ locale }: { locale: Locale }) {
   return (
     <section className="content-section section-wrap projects-section" id="projects">
       <SectionHeading eyebrow={copy.projects.eyebrow} title={copy.projects.title} intro={copy.projects.intro} aside={<span className="section-index">06 / 06<br />ENGINEERING CASES</span>} />
-      <div className="project-grid">{projects.map((project, index) => <ProjectCard key={project.slug} project={project} locale={locale} index={index} />)}</div>
+      <div className="project-grid">{projects.map((project) => <ProjectCard key={project.slug} project={project} locale={locale} />)}</div>
     </section>
   );
 }

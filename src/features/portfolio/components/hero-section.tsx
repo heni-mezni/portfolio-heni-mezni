@@ -13,9 +13,9 @@ export function HeroSection({ locale }: { locale: Locale }) {
   return (
     <section className="hero-section section-wrap" id="top" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <p className="eyebrow hero-eyebrow"><span className="eyebrow-dot" aria-hidden="true" />{copy.hero.eyebrow}</p>
-        <p className="availability"><span className="availability-dot" aria-hidden="true" />{copy.hero.availability}</p>
-        <h1 id="hero-title">Heni <span>Mezni</span><b aria-hidden="true">.</b></h1>
+        <p className="eyebrow hero-eyebrow">{copy.hero.eyebrow}</p>
+        <p className="availability">{copy.hero.availability}</p>
+        <h1 id="hero-title">Heni <span>Mezni</span></h1>
         <p className="hero-role">{profile.role[locale]}</p>
         <p className="hero-description">{copy.hero.intro}</p>
         <div className="hero-actions">
@@ -23,13 +23,12 @@ export function HeroSection({ locale }: { locale: Locale }) {
           <Link className="button button-secondary" href={`${base}/#contact`}>{copy.hero.secondary}<ArrowUpRightIcon /></Link>
         </div>
         <div className="hero-meta">
-          <span><span className="meta-marker" aria-hidden="true" />{copy.hero.location}</span>
+          <span>{copy.hero.location}</span>
           <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRightIcon /></a>
         </div>
       </div>
       <div className="hero-visual">
         <div className="hero-grid" aria-hidden="true" />
-        <div className="hero-coordinate coordinate-one" aria-hidden="true">{locale === "fr" ? "SFAX / TUNISIE" : "SFAX / TUNISIA"}</div>
         <figure className="portrait-frame">
           <div className="portrait-image"><Image src={withBasePath(profile.photo)} alt={copy.hero.photoAlt} width={900} height={900} priority unoptimized sizes="(max-width: 680px) 90vw, 420px" /></div>
           <figcaption className="portrait-caption"><strong>{profile.name}</strong><span>{locale === "fr" ? "Robotique & systèmes embarqués" : "Robotics & embedded systems"}</span></figcaption>

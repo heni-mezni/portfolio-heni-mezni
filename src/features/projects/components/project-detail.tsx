@@ -24,16 +24,16 @@ export function ProjectDetail({ project }: { project: Project }) {
       <main id="main" lang={locale} className="project-detail-page section-wrap">
         <span id="top" className="top-anchor" aria-hidden="true" />
         <nav className="breadcrumbs" aria-label={locale === "fr" ? "Fil d’Ariane" : "Breadcrumbs"}>
-          <Link href={`${home}#projects`}>{copy.projects.back}</Link><span aria-hidden="true">/</span><span>{project.organization ?? (locale === "fr" ? "Malte" : "Malta")}</span>
+          <Link href={`${home}#projects`}>{copy.projects.back}</Link><span aria-hidden="true">/</span><span>{project.organization?.[locale] ?? (locale === "fr" ? "Malte" : "Malta")}</span>
         </nav>
         <header className="detail-heading">
-          <p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" />{project.category[locale]}</p>
-          <div className="detail-title-row"><div><h1>{project.title[locale]}</h1><p className="detail-subtitle">{project.organization ?? (locale === "fr" ? "Compétition internationale · Malte" : "International competition · Malta")}{project.period ? <><span aria-hidden="true"> · </span>{project.period[locale]}</> : null}</p></div><Link className="detail-back-link" href={`${home}#projects`}>{copy.projects.back}<ArrowRightIcon /></Link></div>
+          <p className="eyebrow">{project.category[locale]}</p>
+          <div className="detail-title-row"><div><h1>{project.title[locale]}</h1><p className="detail-subtitle">{project.organization?.[locale] ?? (locale === "fr" ? "Compétition internationale · Malte" : "International competition · Malta")}{project.period ? <><span aria-hidden="true"> · </span>{project.period[locale]}</> : null}</p></div><Link className="detail-back-link" href={`${home}#projects`}>{copy.projects.back}<ArrowRightIcon /></Link></div>
           <p className="detail-summary">{project.summary[locale]}</p>
         </header>
         <figure className="detail-image">
           <div className="detail-image-frame"><Image src={withBasePath(project.image)} alt={project.imageAlt[locale]} fill unoptimized priority sizes="(max-width: 900px) 92vw, 1200px" /></div>
-          <figcaption><span>{copy.projects.illustration}</span><span>{project.organization ?? "Malta"} · {project.title[locale]}</span></figcaption>
+          <figcaption><span>{project.organization?.[locale] ?? (locale === "fr" ? "Malte" : "Malta")} · {project.title[locale]}</span></figcaption>
         </figure>
         <div className="detail-content-grid">
           <aside className="detail-aside"><p className="mini-label">{copy.projects.technologies}</p><ul className="tag-list">{project.technologies.map((tag) => <li key={tag}>{tag}</li>)}</ul></aside>
