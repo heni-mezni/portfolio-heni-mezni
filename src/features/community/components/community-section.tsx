@@ -3,6 +3,7 @@ import type { Locale } from "@/shared/types";
 import { communityEvents } from "@/content/portfolio";
 import { getMessages } from "@/shared/i18n/messages";
 import { SectionHeading } from "@/shared/ui/section-heading";
+import { withBasePath } from "@/shared/lib/site-paths";
 
 export function CommunitySection({ locale }: { locale: Locale }) {
   const copy = getMessages(locale);
@@ -17,7 +18,7 @@ export function CommunitySection({ locale }: { locale: Locale }) {
               <div className="community-gallery">
                 {event.photos.map((photo) => (
                   <div className="community-photo" key={photo.src}>
-                    <Image src={photo.src} alt={photo.alt[locale]} fill sizes="(max-width: 680px) 48vw, (max-width: 1100px) 30vw, 20vw" />
+                    <Image src={withBasePath(photo.src)} alt={photo.alt[locale]} fill sizes="(max-width: 680px) 48vw, (max-width: 1100px) 30vw, 20vw" />
                   </div>
                 ))}
               </div>
