@@ -1,10 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import type { Locale } from "@/shared/types";
 import { profile } from "@/content/portfolio";
 import { getMessages } from "@/shared/i18n/messages";
 import { ArrowRightIcon, ArrowUpRightIcon } from "@/shared/ui/icons";
+import { HolographicOrb } from "@/shared/ui/portfolio-motion";
 import { withBasePath } from "@/shared/lib/site-paths";
+
+function AnimatedNameWord({ word, delay }: { word: string; delay: number }) {
+  return (
+    <span className="hero-name-word" aria-hidden="true">
+      {Array.from(word).map((letter, index) => (
+        <span className="hero-letter" key={`${letter}-${index}`} style={{ "--letter-index": index, "--word-delay": `${delay}ms` } as CSSProperties}>{letter}</span>
+      ))}
+    </span>
+  );
+}
 
 export function HeroSection({ locale }: { locale: Locale }) {
   const copy = getMessages(locale);
@@ -12,33 +24,26 @@ export function HeroSection({ locale }: { locale: Locale }) {
 
   return (
     <section className="hero-section section-wrap" id="top" aria-labelledby="hero-title">
+      <HolographicOrb />
       <div className="hero-copy">
-        <p className="eyebrow hero-eyebrow">{copy.hero.eyebrow}</p>
-        <p className="availability">{copy.hero.availability}</p>
-        <h1 id="hero-title">Heni <span>Mezni</span></h1>
+        <h1 id="hero-title" aria-label="Heni Mezni"><AnimatedNameWord word="Heni" delay={0} />{" "}<AnimatedNameWord word="Mezni" delay={180} /></h1>
         <p className="hero-role">{profile.role[locale]}</p>
         <p className="hero-description">{copy.hero.intro}</p>
         <div className="hero-actions">
           <Link className="button button-primary" href={`${base}/#projects`}>{copy.hero.primary}<ArrowRightIcon /></Link>
           <Link className="button button-secondary" href={`${base}/#contact`}>{copy.hero.secondary}<ArrowUpRightIcon /></Link>
         </div>
-        <div className="hero-meta">
-          <span>{copy.hero.location}</span>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRightIcon /></a>
-        </div>
       </div>
       <div className="hero-visual">
         <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-orbit" aria-hidden="true">
+          <span className="orbit-node orbit-node-one" />
+          <span className="orbit-node orbit-node-two" />
+          <span className="orbit-node orbit-node-three" />
+        </div>
         <figure className="portrait-frame">
           <div className="portrait-image"><Image src={withBasePath(profile.photo)} alt={copy.hero.photoAlt} width={900} height={900} priority unoptimized sizes="(max-width: 680px) 90vw, 420px" /></div>
-          <figcaption className="portrait-caption"><strong>{profile.name}</strong><span>{locale === "fr" ? "Robotique & systèmes embarqués" : "Robotics & embedded systems"}</span></figcaption>
         </figure>
-        <div className="system-card">
-          <div className="system-card-head"><span>{copy.hero.panelLabel}</span><span className="system-live"><i aria-hidden="true" />ROS 2</span></div>
-          <h2><Link href={`${base}/projects/3d-slam-point-lio/`}>{copy.hero.panelTitle}<ArrowUpRightIcon /></Link></h2>
-          <ol>{copy.hero.panelItems.map((item, index) => <li key={item}><span>0{index + 1}</span>{item}</li>)}</ol>
-          <p>{copy.hero.panelNote}</p>
-        </div>
       </div>
     </section>
   );

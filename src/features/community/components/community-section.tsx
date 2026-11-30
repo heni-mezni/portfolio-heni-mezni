@@ -3,6 +3,7 @@ import type { Locale } from "@/shared/types";
 import { communityEvents } from "@/content/portfolio";
 import { getMessages } from "@/shared/i18n/messages";
 import { SectionHeading } from "@/shared/ui/section-heading";
+import { ScrollReveal } from "@/shared/ui/scroll-reveal";
 import { withBasePath } from "@/shared/lib/site-paths";
 
 export function CommunitySection({ locale }: { locale: Locale }) {
@@ -11,10 +12,11 @@ export function CommunitySection({ locale }: { locale: Locale }) {
   return (
     <section className="content-section community-section" id="community">
       <div className="section-wrap">
-        <SectionHeading eyebrow={copy.community.eyebrow} title={copy.community.title} intro={copy.community.intro} />
+        <ScrollReveal><SectionHeading eyebrow={copy.community.eyebrow} title={copy.community.title} intro={copy.community.intro} /></ScrollReveal>
         <div className="community-grid">
-          {communityEvents.map((event) => (
-            <article className="community-card" key={event.slug}>
+          {communityEvents.map((event, index) => (
+            <ScrollReveal className="reveal-fill" delay={index * 110} key={event.slug}>
+            <article className="community-card">
               <div className="community-gallery">
                 {event.photos.map((photo) => (
                   <div className="community-photo" key={photo.src}>
@@ -26,6 +28,7 @@ export function CommunitySection({ locale }: { locale: Locale }) {
                 <h3>{event.title[locale]}</h3>
               </div>
             </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>

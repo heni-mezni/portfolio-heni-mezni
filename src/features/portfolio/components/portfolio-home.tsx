@@ -12,11 +12,14 @@ import { SiteHeader } from "@/shared/ui/site-header";
 import { SiteFooter } from "@/shared/ui/site-footer";
 import { BackToTop } from "@/shared/ui/back-to-top";
 import { useLocaleState } from "@/shared/ui/use-locale-state";
+import { PointerEffects } from "@/shared/ui/portfolio-motion";
+import { AmbientCircuitBackground } from "@/shared/ui/ambient-circuit-background";
 
 export function PortfolioHome() {
   const { locale, changeLocale } = useLocaleState();
   return (
     <>
+      <AmbientCircuitBackground />
       <a className="skip-link" href="#main">{locale === "fr" ? "Aller au contenu" : "Skip to content"}</a>
       <SiteHeader locale={locale} onLocaleChange={changeLocale} switchPath="/" />
       <main id="main" lang={locale}>
@@ -33,6 +36,7 @@ export function PortfolioHome() {
       </main>
       <SiteFooter locale={locale} />
       <BackToTop locale={locale} />
+      <PointerEffects />
     </>
   );
 }

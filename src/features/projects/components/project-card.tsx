@@ -1,30 +1,38 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import type { Locale, Project } from "@/shared/types";
-import { getMessages } from "@/shared/i18n/messages";
-import { ArrowUpRightIcon } from "@/shared/ui/icons";
 import { withBasePath } from "@/shared/lib/site-paths";
 
 export function ProjectCard({ project, locale }: { project: Project; locale: Locale }) {
-  const copy = getMessages(locale).projects;
-  const href = `/projects/${project.slug}/`;
+  const tiltCard = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    event.currentTarget.style.setProperty("--card-rotate-x", `${(-y * 5).toFixed(2)}deg`);
+    event.currentTarget.style.setProperty("--card-rotate-y", `${(x * 7).toFixed(2)}deg`);
+  };
+
+  const resetCard = (event: ReactPointerEvent<HTMLElement>) => {
+    event.currentTarget.style.setProperty("--card-rotate-x", "0deg");
+    event.currentTarget.style.setProperty("--card-rotate-y", "0deg");
+  };
 
   return (
-    <article className={`project-card${project.featured ? " project-card-featured" : ""}`}>
-      <Link href={href} className="project-card-link" aria-label={`${copy.viewProject}: ${project.title[locale]}`}>
-        <div className="project-image-wrap">
-          <Image src={withBasePath(project.image)} alt={project.imageAlt[locale]} fill unoptimized sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 32vw" />
-          <span className="image-link-icon" aria-hidden="true"><ArrowUpRightIcon /></span>
+    <article className="project-card" onPointerMove={tiltCard} onPointerLeave={resetCard}>
+      <div className="project-image-wrap">
+        <Image src={withBasePath(project.image)} alt={project.imageAlt[locale]} width={1672} height={941} unoptimized sizes="(max-width: 1100px) 92vw, 1200px" />
+      </div>
+      <div className="project-card-content">
+        <h3>{project.title[locale]}</h3>
+        <div className="project-meta">
+          {project.organization ? <p className="project-organization">{project.organization[locale]}</p> : null}
+          <span>{project.period[locale]}</span>
         </div>
-        <div className="project-card-content">
-          <div className="project-meta"><span>{project.category[locale]}</span>{project.period ? <span>{project.period[locale]}</span> : null}</div>
-          <h3>{project.title[locale]}</h3>
-          <p className="project-organization">{project.organization?.[locale] ?? (locale === "fr" ? "Compétition internationale · Malte" : "International competition · Malta")}</p>
-          <p className="project-summary">{project.summary[locale]}</p>
-          <ul className="tag-list" aria-label={copy.technologies}>{project.technologies.slice(0, 5).map((tag) => <li key={tag}>{tag}</li>)}</ul>
-          <span className="project-cta">{copy.viewProject}<ArrowUpRightIcon /></span>
-        </div>
-      </Link>
+        <ul className="project-approach">{project.details.map((detail) => <li key={detail[locale]}>{detail[locale]}</li>)}</ul>
+      </div>
     </article>
   );
 }

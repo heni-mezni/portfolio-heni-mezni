@@ -5,17 +5,11 @@ export type LocalizedText = Record<Locale, string>;
 export type Project = {
   slug: string;
   title: LocalizedText;
-  category: LocalizedText;
   organization?: LocalizedText;
-  period?: LocalizedText;
+  period: LocalizedText;
   image: string;
   imageAlt: LocalizedText;
-  summary: LocalizedText;
-  context: LocalizedText;
-  approach: LocalizedText[];
-  outcome: LocalizedText;
-  technologies: string[];
-  featured: boolean;
+  details: LocalizedText[];
 };
 
 export type CommunityEvent = {
@@ -26,5 +20,13 @@ export type CommunityEvent = {
 
 export type SkillGroup = {
   name: LocalizedText;
-  skills: string[];
+  skills: LocalizedText[];
+};
+
+export type Education = {
+  degree: LocalizedText;
+  institution: LocalizedText;
+  location: LocalizedText;
+  period: LocalizedText;
+  detail?: LocalizedText;
 };

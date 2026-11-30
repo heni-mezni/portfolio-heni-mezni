@@ -5,7 +5,6 @@ import type { Locale } from "@/shared/types";
 import { profile } from "@/content/portfolio";
 import { getMessages } from "@/shared/i18n/messages";
 import { MenuIcon } from "@/shared/ui/icons";
-import { ThemeToggle } from "@/shared/ui/theme-toggle";
 import { LanguageSelector } from "@/shared/ui/language-selector";
 import { HeaderDropdown } from "@/shared/ui/header-dropdown";
 import { withBasePath } from "@/shared/lib/site-paths";
@@ -44,7 +43,6 @@ export function SiteHeader({ locale, onLocaleChange, switchPath }: SiteHeaderPro
         </nav>
         <div className="header-tools">
           <LanguageSelector locale={locale} onLocaleChange={onLocaleChange} />
-          <ThemeToggle locale={locale} />
           <SectionLink className="header-contact" href={sectionHref("contact")} samePage={isHomePage}>{copy.nav.contact}<span aria-hidden="true">↗</span></SectionLink>
           <HeaderDropdown className="mobile-nav" label={copy.nav.menu} trigger={<><MenuIcon /><span>Menu</span></>}>
             <nav aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"}>

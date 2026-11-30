@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Locale, Project } from "@/shared/types";
+import type { Locale } from "@/shared/types";
 import { getMessages } from "@/shared/i18n/messages";
 import { profile } from "@/content/portfolio";
 import { withBasePath } from "@/shared/lib/site-paths";
@@ -21,15 +21,5 @@ export function portfolioMetadata(locale: Locale): Metadata {
       description: copy.metadata.description,
     },
     icons: { icon: withBasePath("/favicon.svg"), shortcut: withBasePath("/favicon.svg") },
-  };
-}
-
-export function projectMetadata(locale: Locale, project: Project): Metadata {
-  const title = `${project.title[locale]} — Heni Mezni`;
-  const description = project.summary[locale];
-  return {
-    title,
-    description,
-    openGraph: { type: "article", locale: locale === "fr" ? "fr_FR" : "en_US", title, description },
   };
 }
