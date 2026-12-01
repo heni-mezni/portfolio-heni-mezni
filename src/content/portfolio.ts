@@ -190,7 +190,7 @@ export const education: Education[] = [
   {
     degree: { en: "Engineer in Electronic Systems and Communication Engineering", fr: "Ingénieur en Génie des Systèmes Électroniques et Communication" },
     institution: { en: "ENETCOM", fr: "ENETCOM" },
-    location: { en: "Sfax · Tunisia", fr: "Sfax · Tunisie" },
+    location: { en: "Sfax — Tunisia", fr: "Sfax — Tunisie" },
     period: { en: "2023 - 2026", fr: "2023 - 2026" },
     detail: { en: "Specialization: Connected Systems", fr: "Spécialité : Systèmes connectés" },
   },
@@ -202,9 +202,9 @@ export const education: Education[] = [
     detail: { en: "Success in the National Entrance Examination for Engineering Schools | Specialization: Physics–Chemistry (PC)", fr: "Réussite au Concours National d'Entrée aux Écoles d'Ingénieurs | Spécialité : PC (Physique – Chimie)" },
   },
   {
-    degree: { en: "Baccalaureate in Mathematics — with Honors (Good)", fr: "Baccalauréat Mathématiques : Mention Bien" },
+    degree: { en: "Baccalaureate in Mathematics : with Honors (Good)", fr: "Baccalauréat Mathématiques : Mention Bien" },
     institution: { en: "Pilot High School", fr: "Lycée Pilote" },
-    location: { en: "Sfax · Tunisia", fr: "Sfax · Tunisie" },
+    location: { en: "Sfax — Tunisia", fr: "Sfax — Tunisie" },
     period: { en: "2021", fr: "2021" },
   },
 ];

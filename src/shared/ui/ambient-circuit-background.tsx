@@ -1,101 +1,126 @@
+import { withBasePath } from "@/shared/lib/site-paths";
+
 export function AmbientCircuitBackground() {
+  const particles3D = [
+    { id: "p1", x: "14%", y: "22%", depth: 0.55, size: 46, delay: "0s", duration: "16s", type: "chip", tone: "blue" },
+    { id: "p2", x: "28%", y: "68%", depth: 0.85, size: 38, delay: "-3s", duration: "19s", type: "gear", tone: "red" },
+    { id: "p3", x: "42%", y: "18%", depth: 0.4, size: 30, delay: "-6s", duration: "22s", type: "node", tone: "blue" },
+    { id: "p4", x: "48%", y: "76%", depth: 0.95, size: 44, delay: "-2s", duration: "15s", type: "actuator", tone: "blue" },
+    { id: "p5", x: "58%", y: "34%", depth: 0.65, size: 34, delay: "-8s", duration: "18s", type: "chip", tone: "red" },
+    { id: "p6", x: "66%", y: "82%", depth: 0.5, size: 36, delay: "-5s", duration: "21s", type: "gear", tone: "blue" },
+    { id: "p7", x: "78%", y: "16%", depth: 0.9, size: 42, delay: "-4s", duration: "17s", type: "actuator", tone: "red" },
+    { id: "p8", x: "86%", y: "58%", depth: 0.72, size: 40, delay: "-7s", duration: "20s", type: "chip", tone: "blue" },
+    { id: "p9", x: "92%", y: "28%", depth: 0.45, size: 28, delay: "-1s", duration: "23s", type: "node", tone: "red" },
+    { id: "p10", x: "22%", y: "46%", depth: 0.78, size: 32, delay: "-9s", duration: "18s", type: "node", tone: "blue" },
+  ] as const;
+
   return (
     <div className="ambient-circuit-background" aria-hidden="true">
-      <svg className="ambient-circuit-art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none">
-        <defs>
-          <linearGradient id="circuit-spectrum" x1="90" y1="850" x2="1510" y2="150" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#8B5CF6" />
-            <stop offset=".52" stopColor="#22D3EE" />
-            <stop offset="1" stopColor="#F472B6" />
-          </linearGradient>
-          <radialGradient id="circuit-haze" cx="0" cy="0" r="1" gradientTransform="matrix(560 0 0 380 800 510)" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#22D3EE" stopOpacity=".18" />
-            <stop offset=".55" stopColor="#8B5CF6" stopOpacity=".09" />
-            <stop offset="1" stopColor="#070A18" stopOpacity="0" />
-          </radialGradient>
-        </defs>
+      <div
+        className="ambient-image-backdrop"
+        style={{
+          backgroundImage: `url("${withBasePath("/images/image1.jpeg")}")`,
+        }}
+      />
+      {/* Couche gauche : environnement technologique / robotique futuriste à faible opacité avec profondeur */}
+      <div className="tech-depth-backdrop">
+        <svg className="tech-depth-svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="depth-tunnel-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#1E6BFF" stopOpacity="0.32" />
+              <stop offset="55%" stopColor="#14181F" stopOpacity="0.18" />
+              <stop offset="100%" stopColor="#E5262E" stopOpacity="0.22" />
+            </linearGradient>
+            <radialGradient id="depth-center-glow" cx="46%" cy="50%" r="52%">
+              <stop offset="0%" stopColor="#1E6BFF" stopOpacity="0.24" />
+              <stop offset="65%" stopColor="#E5262E" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#0A0C10" stopOpacity="0" />
+            </radialGradient>
+          </defs>
 
-        <ellipse cx="800" cy="510" rx="560" ry="380" fill="url(#circuit-haze)" />
+          <rect width="1200" height="900" fill="url(#depth-center-glow)" />
 
-        <g className="circuit-far" stroke="url(#circuit-spectrum)" strokeWidth="1.2" opacity=".42" vectorEffect="non-scaling-stroke">
-          <path d="M-80 180h270l78 78h180l88 88h160l82-82h200l84 84h230l96-96h300" />
-          <path d="M-110 285h230l92 92h200l62 62h185l102-102h220l86 86h242l90-90h260" />
-          <path d="M-100 735h210l98-98h202l76-76h185l92 92h202l96-96h228l82 82h290" />
-          <path d="M-90 845h270l76-76h180l102-102h190l82 82h194l110-110h204l78 78h300" />
-          <path d="M210 -60v188l80 80v128m1050-396v180l-96 96v145" />
-          <path d="M370 1060V920l80-80V700m790 360V900l-76-76V685" />
-        </g>
+          {/* Plans de profondeur (perspective vers le centre de la scène gauche) */}
+          <g className="depth-planes" stroke="url(#depth-tunnel-grad)" strokeWidth="1.2">
+            <rect x="60" y="70" width="940" height="760" rx="28" opacity="0.35" />
+            <rect x="175" y="155" width="710" height="590" rx="22" opacity="0.5" />
+            <rect x="285" y="235" width="490" height="430" rx="16" opacity="0.68" />
+            <rect x="385" y="305" width="290" height="290" rx="12" opacity="0.85" />
 
-        <g className="circuit-traces" stroke="url(#circuit-spectrum)" strokeWidth="1.5" opacity=".68" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke">
-          <path d="M-40 405h298l78 78h190l94 94h148l82-82h175l94 94h260l80-80h220" />
-          <path d="M-50 570h210l96-96h190l98 98h164l90-90h195l96 96h202l80-80h280" />
-          <path d="M510 -45v190l88 88v115m508-398v195l-83 83v135" />
-          <path d="M660 1040V890l-86-86V680m556 370V890l83-83V652" />
-          <path d="M920 1030V865l96-96h155l75-75h365" />
-          <path d="M-20 660h145l74-74h146l84 84h130" />
-        </g>
+            {/* Lignes fuyantes de profondeur */}
+            <line x1="60" y1="70" x2="385" y2="305" opacity="0.45" />
+            <line x1="1000" y1="70" x2="675" y2="305" opacity="0.45" />
+            <line x1="60" y1="830" x2="385" y2="595" opacity="0.45" />
+            <line x1="1000" y1="830" x2="675" y2="595" opacity="0.45" />
+          </g>
 
-        <g className="circuit-pulses" fill="none" stroke="#C4F7FF" strokeWidth="2.2" strokeLinecap="round" vectorEffect="non-scaling-stroke">
-          <path className="circuit-pulse pulse-a" d="M-40 405h298l78 78h190l94 94h148l82-82h175l94 94h260l80-80h220" />
-          <path className="circuit-pulse pulse-b" d="M-50 570h210l96-96h190l98 98h164l90-90h195l96 96h202l80-80h280" />
-          <path className="circuit-pulse pulse-c" d="M510 -45v190l88 88v115m508-398v195l-83 83v135" />
-          <path className="circuit-pulse pulse-d" d="M660 1040V890l-86-86V680m556 370V890l83-83V652" />
-        </g>
+          {/* Structures techniques / bras robotiques en profondeur */}
+          <g className="depth-robotics-bay" stroke="#C0C6CE" strokeOpacity="0.35" strokeWidth="1.5">
+            <path d="M120 690 L260 560 L370 590 L445 505" />
+            <circle cx="260" cy="560" r="14" stroke="#1E6BFF" strokeOpacity="0.75" />
+            <circle cx="370" cy="590" r="10" stroke="#E5262E" strokeOpacity="0.75" />
+            <circle cx="445" cy="505" r="7" stroke="#1E6BFF" strokeOpacity="0.75" />
 
-        <g className="circuit-nodes" fill="#22D3EE">
-          <circle className="circuit-led led-a" cx="336" cy="483" r="5" />
-          <circle className="circuit-led led-b" cx="768" cy="577" r="4" />
-          <circle className="circuit-led led-c" cx="1088" cy="573" r="5" />
-          <circle className="circuit-led led-d" cx="1445" cy="509" r="4" />
-          <circle className="circuit-led led-e" cx="510" cy="343" r="4" />
-          <circle className="circuit-led led-f" cx="1216" cy="777" r="5" />
-        </g>
-        <g className="circuit-nodes" fill="#F472B6">
-          <circle className="circuit-led led-c" cx="276" cy="376" r="3.5" />
-          <circle className="circuit-led led-e" cx="1078" cy="647" r="3.5" />
-          <circle className="circuit-led led-a" cx="1340" cy="270" r="4" />
-        </g>
+            <path d="M760 220 L650 315 L565 295 L495 365" />
+            <circle cx="650" cy="315" r="12" stroke="#1E6BFF" strokeOpacity="0.7" />
+            <circle cx="565" cy="295" r="9" stroke="#E5262E" strokeOpacity="0.7" />
 
-        <g className="chip-float chip-one" transform="translate(350 300)" stroke="#22D3EE" strokeWidth="1.4" opacity=".66" vectorEffect="non-scaling-stroke">
-          <rect x="-38" y="-30" width="76" height="60" rx="7" fill="#10152C" fillOpacity=".42" />
-          <rect x="-22" y="-14" width="44" height="28" rx="3" />
-          <path d="M-24-39v9m16-9v9m16-9v9m16-9v9M-24 30v9m16-9v9m16-9v9m16-9v9M-48-20h10m-10 16h10m-10 16h10m28-36v8m12-8v8m-12 24v8m12-8v8" />
-        </g>
-        <g className="chip-float chip-two" transform="translate(1240 690)" stroke="#F472B6" strokeWidth="1.3" opacity=".58" vectorEffect="non-scaling-stroke">
-          <rect x="-31" y="-24" width="62" height="48" rx="6" fill="#10152C" fillOpacity=".38" />
-          <path d="M-18-8h36m-36 9h24m-24 9h30M-39-14h8m-8 12h8m-8 12h8m62-24h8m-8 12h8m-8 12h8" />
-        </g>
+            {/* Racks / modules serveur & labo au fond */}
+            <rect x="115" y="220" width="90" height="220" rx="6" fill="#14181F" fillOpacity="0.35" />
+            <line x1="132" y1="255" x2="188" y2="255" stroke="#1E6BFF" strokeOpacity="0.6" />
+            <line x1="132" y1="285" x2="176" y2="285" stroke="#1E6BFF" strokeOpacity="0.45" />
+            <line x1="132" y1="315" x2="188" y2="315" stroke="#E5262E" strokeOpacity="0.6" />
+          </g>
+        </svg>
+      </div>
 
-        <g className="component-float" stroke="#22D3EE" strokeWidth="1.5" opacity=".55" vectorEffect="non-scaling-stroke">
-          <path d="M692 250v27m18-27v27m-24-27h30m-30 27h30" />
-          <path d="M885 736v29m18-29v29m-26-29h34m-34 29h34" />
-          <path d="M1428 355h28m-28 18h28m-28-24v30m28-30v30" />
-        </g>
-
-        <g className="ambient-gear gear-one" transform="translate(1060 300)" stroke="#8B5CF6" strokeWidth="2" opacity=".4" vectorEffect="non-scaling-stroke">
-          <circle r="42" /><circle r="17" />
-          <path d="M0-57v15m0 84v15m57-57H42m-84 0h-15M40-40 29-29m-58 58-11 11m80 0L29 29m-58-58-11-11" />
-          <path d="m-13-52 6 13m14 30 6 13m-57 3 13-6m30-14 13-6m-3 57 6-13m14-30 6-13m-57-3 13 6m30 14 13 6" />
-        </g>
-        <g className="ambient-gear gear-two" transform="translate(1150 350)" stroke="#F472B6" strokeWidth="1.7" opacity=".34" vectorEffect="non-scaling-stroke">
-          <circle r="29" /><circle r="11" />
-          <path d="M0-40v11m0 58v11m40-40H29m-58 0h-11m28-28 8 8m24 24 8 8m0-40-8 8m-24 24-8 8" />
-        </g>
-
-        <g className="robot-wireframe" stroke="url(#circuit-spectrum)" strokeWidth="1.35" opacity=".31" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke">
-          <circle cx="1395" cy="635" r="30" /><circle cx="1395" cy="635" r="12" />
-          <circle cx="1465" cy="510" r="22" /><circle cx="1465" cy="510" r="8" />
-          <circle cx="1515" cy="390" r="17" /><circle cx="1515" cy="390" r="6" />
-          <path d="m1412 610 39-82m23-37 29-79m-127 251-54 92m-5 20 26 0m62-318 30-30 36 18-1 31m-18-58 7-39 35 4 13 33" />
-          <path d="m1372 616-37-21-27 14 7 31 40 17m100-147 27-17 20 14 0 27-29 18" />
-          <path d="M1359 710h-86m230-289h70m-172 179-74-25" strokeDasharray="4 8" />
-        </g>
-
-        <g className="circuit-depth" stroke="url(#circuit-spectrum)" strokeWidth="1" opacity=".28" vectorEffect="non-scaling-stroke">
-          <path d="M720 160h122l40 40v48m-66 554v-40l-44-44h-100m-340-330h93l25 25m498 59h98l26-26h121m-95-347v88l37 37v49" />
-          <circle cx="882" cy="248" r="3" /><circle cx="672" cy="718" r="3" /><circle cx="1332" cy="441" r="3" />
-        </g>
-      </svg>
+      {/* Couche : particules 3D électronique & robotique */}
+      <div className="particles-3d-layer">
+        {particles3D.map((item) => (
+          <div
+            key={item.id}
+            className={`particle-3d particle-3d--${item.type} particle-3d--${item.tone}`}
+            style={{
+              left: item.x,
+              top: item.y,
+              width: `${item.size}px`,
+              height: `${item.size}px`,
+              ["--p-depth" as string]: item.depth,
+              ["--p-delay" as string]: item.delay,
+              ["--p-duration" as string]: item.duration,
+            }}
+          >
+            {item.type === "chip" && (
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="11" y="11" width="26" height="26" rx="4" fill="#14181F" fillOpacity="0.85" stroke="currentColor" strokeWidth="1.6" />
+                <rect x="18" y="18" width="12" height="12" rx="2" stroke="currentColor" strokeWidth="1.2" opacity="0.8" />
+                <path d="M16 5v6M24 5v6M32 5v6M16 37v6M24 37v6M32 37v6M5 16h6M5 24h6M5 32h6M37 16h6M37 24h6M37 32h6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            )}
+            {item.type === "gear" && (
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="11" fill="#14181F" fillOpacity="0.75" stroke="currentColor" strokeWidth="1.6" />
+                <circle cx="24" cy="24" r="4.5" stroke="currentColor" strokeWidth="1.4" />
+                <path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M37.4 10.6l-4.2 4.2M14.8 33.2l-4.2 4.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </svg>
+            )}
+            {item.type === "actuator" && (
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="13" cy="35" r="6" fill="#14181F" stroke="currentColor" strokeWidth="1.6" />
+                <circle cx="34" cy="14" r="5" fill="#14181F" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M17.5 30.5L30.5 17.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                <circle cx="24" cy="24" r="2.5" fill="currentColor" />
+              </svg>
+            )}
+            {item.type === "node" && (
+              <svg viewBox="0 0 48 48" fill="none">
+                <polygon points="24,8 38,16 38,32 24,40 10,32 10,16" fill="#14181F" fillOpacity="0.7" stroke="currentColor" strokeWidth="1.5" />
+                <circle cx="24" cy="24" r="4" fill="currentColor" />
+              </svg>
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

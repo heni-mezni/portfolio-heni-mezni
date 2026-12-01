@@ -14,7 +14,7 @@ export function EducationSection({ locale }: { locale: Locale }) {
         <ol className="education-list">
           {education.map((item) => <li className="education-item" key={item.degree.en}>
             <span className="education-period">{item.period[locale]}</span>
-            <div><p className="education-institution">{item.institution[locale]}<span> · {item.location[locale]}</span></p><h3>{item.degree[locale]}</h3>{item.detail ? <p className="education-detail">{item.detail[locale]}</p> : null}</div>
+            <div><p className="education-institution">{item.institution[locale]}<span> — {item.location[locale]}</span></p><h3>{item.degree[locale]}</h3>{item.detail ? <p className="education-detail">{item.detail[locale]}</p> : null}</div>
           </li>)}
         </ol>
       </ScrollReveal>

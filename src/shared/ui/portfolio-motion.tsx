@@ -50,12 +50,6 @@ export function HolographicOrb() {
         <span className="holographic-ring holographic-ring-one" />
         <span className="holographic-ring holographic-ring-two" />
         <span className="holographic-ring holographic-ring-three" />
-        <span className="holographic-particle particle-one" />
-        <span className="holographic-particle particle-two" />
-        <span className="holographic-particle particle-three" />
-        <span className="holographic-particle particle-four" />
-        <span className="holographic-particle particle-five" />
-        <span className="holographic-particle particle-six" />
       </div>
     </div>
   );

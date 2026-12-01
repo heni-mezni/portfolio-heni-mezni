@@ -4,7 +4,7 @@ import { useCallback, useLayoutEffect, useState } from "react";
 import type { Locale } from "@/shared/types";
 
 export function useLocaleState() {
-  const [locale, setLocale] = useState<Locale>("en");
+  const [locale, setLocale] = useState<Locale>("fr");
   const [restorePosition, setRestorePosition] = useState<{ id: string; top: number } | null>(null);
 
   useLayoutEffect(() => {
