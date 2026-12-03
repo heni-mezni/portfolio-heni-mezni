@@ -112,7 +112,7 @@ export const messages = {
     },
     education: {
       eyebrow: "FORMATION",
-      title: "Un socle en systèmes connectés.",
+      title: "Un socle en systèmes communicants.",
     },
     contact: {
       eyebrow: "CONTACT",

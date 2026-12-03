@@ -192,7 +192,7 @@ export const education: Education[] = [
     institution: { en: "ENETCOM", fr: "ENETCOM" },
     location: { en: "Sfax — Tunisia", fr: "Sfax — Tunisie" },
     period: { en: "2023 - 2026", fr: "2023 - 2026" },
-    detail: { en: "Specialization: Connected Systems", fr: "Spécialité : Systèmes connectés" },
+    detail: { en: "Specialization: Connected Systems", fr: "Spécialité : Systèmes communicants" },
   },
   {
     degree: { en: "Preparatory Cycle for Engineering Studies", fr: "Cycle préparatoire aux études d’ingénieur" },
